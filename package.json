@@ -1,0 +1,30 @@
+{
+  "name": "fems-microservices",
+  "version": "1.0.0",
+  "description": "TZW LTD Fire Extinguisher Management System - RESTful Microservices",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm run install:services",
+    "install:services": "npm install --prefix shared && npm install --prefix services/auth-service && npm install --prefix services/user-service && npm install --prefix services/extinguisher-service && npm install --prefix services/inspection-service && npm install --prefix services/reporting-service && npm install --prefix services/notification-service",
+    "db:init": "node scripts/init-db.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:test": "node scripts/test-db-connection.js",
+    "start:auth": "npm start --prefix services/auth-service",
+    "start:user": "npm start --prefix services/user-service",
+    "start:extinguisher": "npm start --prefix services/extinguisher-service",
+    "start:inspection": "npm start --prefix services/inspection-service",
+    "start:reporting": "npm start --prefix services/reporting-service",
+    "start:notification": "npm start --prefix services/notification-service",
+    "start:all": "node scripts/start-all.js",
+    "start:frontend": "npm run dev --prefix frontend",
+    "install:frontend": "npm install --prefix frontend",
+    "test": "node --test tests/**/*.test.js"
+  },
+  "keywords": ["fire-extinguisher", "microservices", "rest"],
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.1"
+  }
+}
